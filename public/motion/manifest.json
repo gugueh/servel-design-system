@@ -1,5 +1,37 @@
 [
   {
+    "id": "splash-v3-c-mixed-perla",
+    "title": "Perla",
+    "kind": "splash",
+    "entry": "v3",
+    "exit": "c",
+    "width": 360,
+    "height": 800,
+    "duration": 2.0,
+    "movement": 1.8,
+    "pause": 0,
+    "figma": "",
+    "edition": "mixed",
+    "variant": "Trazo continuo y encuentro del punto (acelerado)",
+    "posterTime": 0.86
+  },
+  {
+    "id": "splash-v3-c-mixed-original",
+    "title": "Original",
+    "kind": "splash",
+    "entry": "v3",
+    "exit": "c",
+    "width": 360,
+    "height": 800,
+    "duration": 2.0,
+    "movement": 1.8,
+    "pause": 0,
+    "figma": "",
+    "edition": "mixed",
+    "variant": "Trazo continuo y encuentro del punto (acelerado)",
+    "posterTime": 0.86
+  },
+  {
     "id": "splash-v3-c-perla",
     "title": "Perla",
     "kind": "splash",

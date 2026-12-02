@@ -4,12 +4,13 @@ export type MotionAsset = {
   kind: "splash" | "illustration";
   entry?: "v1" | "v3";
   exit?: "a" | "b" | "c";
-  edition?: "original" | "smooth";
+  edition?: "original" | "smooth" | "mixed";
   variant?: string;
   width: number;
   height: number;
   duration: number;
   movement: number;
+  posterTime?: number;
   pause: number;
   flashInterval?: number;
   playback?: "once" | "loop";

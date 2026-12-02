@@ -9,6 +9,7 @@ import SpecialistCardMotion from "./SpecialistCardMotion";
 import { flutterExample, kotlinExample, motionUrl, type MotionAsset } from "@/lib/motion-integration";
 
 const splashVersions = [
+  { number: "04", edition: "mixed", entry: "v3", exit: "c", label: "Trazo continuo y encuentro del punto (acelerado)" },
   { number: "04", edition: "original", entry: "v3", exit: "c", label: "Trazo continuo y encuentro del punto · Original" },
   { number: "04", edition: "smooth", entry: "v3", exit: "c", label: "Trazo continuo y encuentro del punto · Más suave" },
 ] as const;
@@ -54,7 +55,7 @@ function MotionPlayer({ asset, onUse }: { asset: MotionAsset; onUse: (asset: Mot
           hoverPlayback.current = false;
           if (asset.playback !== "once") {
             send("pause");
-            send("seek", asset.kind === "splash" ? 1.8 : 0);
+            send("seek", asset.kind === "splash" ? (asset.posterTime ?? 1.8) : 0);
           }
         }
       }}
@@ -96,7 +97,7 @@ function MotionPlayer({ asset, onUse }: { asset: MotionAsset; onUse: (asset: Mot
         <div>
           <h3 className="text-sm font-semibold">{asset.title}</h3>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            {asset.kind === "splash" ? "Entrada + reposo + salida · 5 s" : asset.playback === "once" ? `Una vez · ${formatSeconds(asset.duration)} · Pose final fija` : asset.pause === 0 ? asset.flashInterval ? `Movimiento continuo · Flash cada ${formatSeconds(asset.flashInterval)}` : `Movimiento continuo · Ciclo de ${formatSeconds(asset.duration)}` : `${formatSeconds(asset.movement)} de movimiento + ${formatSeconds(asset.pause)} de pausa`}
+            {asset.kind === "splash" ? `Entrada + reposo + salida · ${formatSeconds(asset.movement)}` : asset.playback === "once" ? `Una vez · ${formatSeconds(asset.duration)} · Pose final fija` : asset.pause === 0 ? asset.flashInterval ? `Movimiento continuo · Flash cada ${formatSeconds(asset.flashInterval)}` : `Movimiento continuo · Ciclo de ${formatSeconds(asset.duration)}` : `${formatSeconds(asset.movement)} de movimiento + ${formatSeconds(asset.pause)} de pausa`}
           </p>
         </div>
         <div className="flex items-center gap-1 border-t border-border pt-3">
@@ -153,7 +154,7 @@ function Integration({ assets, selected, onSelect }: { assets: MotionAsset[]; se
         <pre className="mt-4 max-h-[520px] overflow-auto rounded-xl border border-border bg-muted/40 p-4 text-xs leading-relaxed" tabIndex={0} aria-label={`Ejemplo de integración en ${platform}`}><code>{code}</code></pre>
       </Tabs>
       <div className="space-y-3 rounded-xl border border-border p-5 text-sm leading-relaxed text-muted-foreground">
-        <p><strong className="text-foreground">Entrada y salida juntas.</strong> El splash se reproduce una vez. Al terminar la salida envía <code>completed</code>; usá ese evento para mostrar la Home, el registro o el destino que corresponda. La Home de las muestras es solo una referencia; los 5 s incluyen ese reposo final.</p>
+        <p><strong className="text-foreground">Entrada y salida juntas.</strong> El splash se reproduce una vez. Al terminar la salida envía <code>completed</code>; usá ese evento para mostrar la Home, el registro o el destino que corresponda. Cada ficha indica el tiempo hasta completar la salida. La Home de las muestras es solo una referencia y permanece visible brevemente al final de la demostración.</p>
         <p><strong className="text-foreground">Ilustraciones.</strong> Cada ficha indica si el movimiento es continuo, incluye una pausa o se reproduce una sola vez. Podés pausarlas con <code>window.ServelMotion.pause()</code>.</p>
         <p><strong className="text-foreground">Movimiento reducido.</strong> El reproductor muestra una pose estática y permite continuar. Los ejemplos móviles trasladan esa preferencia al reproductor.</p>
         <p>En Android 12 o posterior, esta secuencia de marca va dentro de la aplicación, después del splash del sistema. No reemplaza la API SplashScreen.</p>
@@ -169,7 +170,7 @@ export default function MotionSection() {
   const [error, setError] = useState(false);
   const [retry, setRetry] = useState(0);
   const [tab, setTab] = useState("library");
-  const [selected, setSelected] = useState("splash-v3-c-perla");
+  const [selected, setSelected] = useState("splash-v3-c-mixed-perla");
   const integrationRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const controller = new AbortController();

@@ -13,7 +13,7 @@ En Kotlin agregá AndroidX WebKit y Compose UI mediante el catálogo de versione
 
 ## API del reproductor
 window.ServelMotion.play(), pause(), restart(), seek(segundos), setLoop(boolean), setReducedMotion(boolean).
-El splash envía "completed" al finalizar la salida (2,94 / 3,10 / 3,36 s según la variante; 3,78 s en la propuesta 04 suavizada), para abrir el destino sin esperar el reposo de demostración de la web.
+El splash envía "completed" al finalizar la salida (2,94 / 3,10 / 3,36 s según la variante; 3,78 s en la propuesta 04 suavizada; 1,80 s en la propuesta acelerada), para abrir el destino sin esperar el reposo de demostración de la web.
 Los splash se reproducen una sola vez. Las ilustraciones repiten según su duración y pausa indicadas en manifest.json.
 La preferencia de movimiento reducido muestra la pose estática y permite continuar el flujo.
 La pantalla de destino la controla tu app: el HTML del splash termina transparente.
@@ -44,3 +44,11 @@ Ambas incluyen entrada, reposo y salida. La alternativa de repliegue fue retirad
 - En camino gira 12° desde la cadera, sin cambiar la forma de la pierna. Se incluyen cuatro poses SVG: 0°, 4°, 8° y 12°.
 Todas las animaciones respetan movimiento reducido. Las descargas HTML incluyen su ritmo; la idea usa playback: once.
 Los cambios están en local; su incorporación en Figma sigue pendiente por el límite de la conexión.
+
+## V4 · Trazo continuo y encuentro del punto (acelerado)
+- `splash-v3-c-mixed-perla.html` / `.svg` y `splash-v3-c-mixed-original.html` / `.svg`.
+- Formación de la S y entrada del punto con los gestos y curvas de «Más suave», comprimidas para completar el armado a los 0,85 s; la salida comienza a los 0,87 s, prácticamente sin reposo.
+- La contracción y el encuentro conservan los gestos y curvas de «Más suave», con las fases de salida de «Original» y duraciones un 16 % menores.
+- La salida comienza a los 0,87 s; la S se contrae en 0,32 s y el recorrido del punto dura 0,76 s. El fondo se desvanece en 0,40 s.
+- `completed` se emite a los 1,80 s. La demostración completa dura 2,00 s, incluidos 0,20 s con el destino visible. La pose estática del catálogo se toma a los 0,86 s, antes de la salida.
+- Versiones Original y Más suave conservadas para comparar. Esta combinación está implementada en la web y las descargas; no tiene todavía una variante propia en Figma.
