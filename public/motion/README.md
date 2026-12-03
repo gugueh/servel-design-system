@@ -55,8 +55,8 @@ Los cambios están en local; su incorporación en Figma sigue pendiente por el l
 
 ## V4 · Trazo continuo y encuentro del punto (apagado de TV)
 - `splash-v3-c-crt-perla` y `splash-v3-c-crt-original`, en SVG y HTML autónomos.
-- Conserva el armado acelerado y el encuentro con el punto. A los 1,32 s el splash se comprime verticalmente y descubre el destino debajo, sin añadir un fondo negro.
-- A los 1,57 s queda una línea con el degradado del propio fondo que se contrae horizontalmente; el último punto conserva esos colores y desaparece antes de los 1,80 s. La Home de demostración queda visible.
+- Conserva el armado acelerado. A los 0,87 s la S, el punto y el fondo comienzan juntos una contracción de 0,70 s con la misma curva; el encuentro y la compresión de pantalla forman un único gesto sobre la Home.
+- La contracción horizontal se superpone desde los 1,39 s, mientras la S, el punto y el fondo aún se están cerrando. La línea y el último punto conservan los colores del splash y desaparecen antes de los 1,80 s. La Home de demostración queda visible.
 - Duración real: 1,80 s; demostración: 2,00 s. Respeta movimiento reducido y termina transparente.
 - Esta versión aparece primero en la biblioteca y en el selector de integración. La acelerada, la original y la suave se conservan para comparar.
 
