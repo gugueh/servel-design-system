@@ -1,37 +1,5 @@
 [
   {
-    "id": "splash-v3-c-crt-perla",
-    "title": "Perla",
-    "kind": "splash",
-    "entry": "v3",
-    "exit": "c",
-    "width": 360,
-    "height": 800,
-    "duration": 2.0,
-    "movement": 1.8,
-    "pause": 0,
-    "figma": "",
-    "edition": "crt",
-    "variant": "Trazo continuo y encuentro del punto (apagado de TV)",
-    "posterTime": 0.86
-  },
-  {
-    "id": "splash-v3-c-crt-original",
-    "title": "Original",
-    "kind": "splash",
-    "entry": "v3",
-    "exit": "c",
-    "width": 360,
-    "height": 800,
-    "duration": 2.0,
-    "movement": 1.8,
-    "pause": 0,
-    "figma": "",
-    "edition": "crt",
-    "variant": "Trazo continuo y encuentro del punto (apagado de TV)",
-    "posterTime": 0.86
-  },
-  {
     "id": "splash-v3-c-mixed-perla",
     "title": "Perla",
     "kind": "splash",

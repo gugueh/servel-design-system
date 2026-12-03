@@ -4,7 +4,7 @@ export type MotionAsset = {
   kind: "splash" | "illustration";
   entry?: "v1" | "v3";
   exit?: "a" | "b" | "c";
-  edition?: "original" | "smooth" | "mixed" | "crt";
+  edition?: "original" | "smooth" | "mixed";
   variant?: string;
   width: number;
   height: number;

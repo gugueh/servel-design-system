@@ -9,7 +9,6 @@ import SpecialistCardMotion from "./SpecialistCardMotion";
 import { flutterExample, kotlinExample, motionUrl, type MotionAsset } from "@/lib/motion-integration";
 
 const splashVersions = [
-  { number: "04", edition: "crt", entry: "v3", exit: "c", label: "Trazo continuo y encuentro del punto (apagado de TV)" },
   { number: "04", edition: "mixed", entry: "v3", exit: "c", label: "Trazo continuo y encuentro del punto (acelerado)" },
   { number: "04", edition: "original", entry: "v3", exit: "c", label: "Trazo continuo y encuentro del punto · Original" },
   { number: "04", edition: "smooth", entry: "v3", exit: "c", label: "Trazo continuo y encuentro del punto · Más suave" },
@@ -171,7 +170,7 @@ export default function MotionSection() {
   const [error, setError] = useState(false);
   const [retry, setRetry] = useState(0);
   const [tab, setTab] = useState("library");
-  const [selected, setSelected] = useState("splash-v3-c-crt-perla");
+  const [selected, setSelected] = useState("splash-v3-c-mixed-perla");
   const integrationRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const controller = new AbortController();
