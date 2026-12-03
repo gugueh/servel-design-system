@@ -9,7 +9,7 @@ import SpecialistCardMotion from "./SpecialistCardMotion";
 import { flutterExample, kotlinExample, motionUrl, type MotionAsset } from "@/lib/motion-integration";
 
 const splashVersions = [
-  { number: "04", edition: "line-v2", entry: "v3", exit: "c", label: "Trazo continuo y encuentro del punto · Acelerado V2 · Salto y línea" },
+  { number: "04", edition: "line-v2", entry: "v3", exit: "c", label: "Trazo continuo y encuentro del punto · Acelerado V2 · Salto y colapso" },
   { number: "04", edition: "mixed", entry: "v3", exit: "c", label: "Trazo continuo y encuentro del punto (acelerado)" },
   { number: "04", edition: "original", entry: "v3", exit: "c", label: "Trazo continuo y encuentro del punto · Original" },
   { number: "04", edition: "smooth", entry: "v3", exit: "c", label: "Trazo continuo y encuentro del punto · Más suave" },
@@ -229,7 +229,7 @@ export default function MotionSection() {
               {splashVersions.map((version) => (
                 <div key={`${version.entry}-${version.exit}-${version.edition}`} className="space-y-4">
                   <h3 className="text-sm font-medium"><span className="mr-2 text-muted-foreground">{version.number}</span>{version.label}</h3>
-                  {version.edition === "line-v2" && <p className="max-w-2xl text-xs leading-relaxed text-muted-foreground">El punto toma un pequeño impulso hacia arriba y se afina en una línea al cerrar. La S conserva su movimiento y el fondo da paso a la Home.</p>}
+                  {version.edition === "line-v2" && <p className="max-w-2xl text-xs leading-relaxed text-muted-foreground">El punto toma un pequeño impulso hacia arriba y colapsa sobre su propio centro al cerrar. La S conserva su movimiento y el fondo da paso a la Home.</p>}
                   <div className="grid gap-4 min-[540px]:grid-cols-2 lg:grid-cols-3">{assets.filter(a => a.kind === "splash" && a.entry === version.entry && a.exit === version.exit && (a.edition ?? "original") === version.edition).map(a => <MotionPlayer key={a.id} asset={a} onUse={useAsset} />)}</div>
                 </div>
               ))}

@@ -53,10 +53,10 @@ Los cambios están en local; su incorporación en Figma sigue pendiente por el l
 - `completed` se emite a los 1,80 s. La demostración completa dura 2,00 s, incluidos 0,20 s con el destino visible. La pose estática del catálogo se toma a los 0,86 s, antes de la salida.
 - Versiones Original y Más suave conservadas para comparar. Esta combinación está implementada en la web y las descargas; no tiene todavía una variante propia en Figma.
 
-## Catálogo completo y Acelerado V2 · Salto y línea
+## Catálogo completo y Acelerado V2 · Salto y colapso
 - Restauradas las seis propuestas históricas en sus tres fondos y la edición suave en los tres fondos: 21 combinaciones históricas.
 - Se mantienen la acelerada actual (dos fondos), TV con cierre conjunto (dos fondos) y TV en dos tiempos (dos fondos).
 - La nueva V2 aparece primero con Perla y Original. Conserva exactamente el armado y la contracción de la S de la acelerada de 1,8 s, así como el desvanecimiento del fondo hacia la Home.
-- El punto anticipa el encuentro con un salto de 6 unidades SVG hacia arriba. Al reunirse con la S, se afina y se extiende hasta una línea horizontal; se desvanece entre 1,64 y 1,79 s.
+- El punto anticipa el encuentro con un salto de 6 unidades SVG hacia arriba. Al reunirse con la S, se contrae de manera uniforme en ambos ejes hacia su propio centro, hasta desaparecer a los 1,74 s. El salto, la S y el fondo conservan su movimiento; la transición a la Home sigue completándose a los 1,80 s.
 - La V2 no contrae ni deforma la pantalla de fondo. Completa la transición a los 1,80 s y conserva 0,20 s de demostración con la Home visible.
 - Todos los splashes usan el reproductor actual, se reproducen una vez y respetan movimiento reducido. La Home de demostración está detrás del SVG y no forma parte de las descargas.
