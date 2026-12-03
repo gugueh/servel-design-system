@@ -52,3 +52,12 @@ Los cambios están en local; su incorporación en Figma sigue pendiente por el l
 - La salida comienza a los 0,87 s; la S se contrae en 0,32 s y el recorrido del punto dura 0,76 s. El fondo se desvanece en 0,40 s.
 - `completed` se emite a los 1,80 s. La demostración completa dura 2,00 s, incluidos 0,20 s con el destino visible. La pose estática del catálogo se toma a los 0,86 s, antes de la salida.
 - Versiones Original y Más suave conservadas para comparar. Esta combinación está implementada en la web y las descargas; no tiene todavía una variante propia en Figma.
+
+## V4 · Trazo continuo y encuentro del punto (apagado de TV)
+- `splash-v3-c-crt-perla` y `splash-v3-c-crt-original`, en SVG y HTML autónomos.
+- Conserva el armado acelerado y el encuentro con el punto. A los 1,32 s el splash se comprime verticalmente y descubre el destino debajo, sin añadir un fondo negro.
+- A los 1,57 s queda una línea con el degradado del propio fondo que se contrae horizontalmente; el último punto conserva esos colores y desaparece antes de los 1,80 s. La Home de demostración queda visible.
+- Duración real: 1,80 s; demostración: 2,00 s. Respeta movimiento reducido y termina transparente.
+- Esta versión aparece primero en la biblioteca y en el selector de integración. La acelerada, la original y la suave se conservan para comparar.
+
+La Home de las muestras permanece detrás del splash desde el inicio; el SVG controla su descubrimiento. Los splashes no repiten automáticamente al llegar al destino.

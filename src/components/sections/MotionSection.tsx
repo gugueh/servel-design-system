@@ -9,6 +9,7 @@ import SpecialistCardMotion from "./SpecialistCardMotion";
 import { flutterExample, kotlinExample, motionUrl, type MotionAsset } from "@/lib/motion-integration";
 
 const splashVersions = [
+  { number: "04", edition: "crt", entry: "v3", exit: "c", label: "Trazo continuo y encuentro del punto (apagado de TV)" },
   { number: "04", edition: "mixed", entry: "v3", exit: "c", label: "Trazo continuo y encuentro del punto (acelerado)" },
   { number: "04", edition: "original", entry: "v3", exit: "c", label: "Trazo continuo y encuentro del punto · Original" },
   { number: "04", edition: "smooth", entry: "v3", exit: "c", label: "Trazo continuo y encuentro del punto · Más suave" },
@@ -65,7 +66,7 @@ function MotionPlayer({ asset, onUse }: { asset: MotionAsset; onUse: (asset: Mot
           className={`relative w-full overflow-hidden ${asset.kind === "splash" ? "max-w-[200px] rounded-[24px] border border-border bg-white shadow-elevation-1" : "h-full max-w-[340px] rounded-lg"}`}
           style={asset.kind === "splash" ? { aspectRatio: `${asset.width} / ${asset.height}` } : undefined}
         >
-          {asset.kind === "splash" && <img src={motionUrl("home-preview.png")} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" style={{ opacity: time >= 2.25 ? 1 : 0 }} />}
+          {asset.kind === "splash" && <img src={motionUrl("home-preview.png")} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />}
           {failed ? (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-background p-4 text-center text-xs">
               No se pudo cargar la animación.
@@ -82,7 +83,7 @@ function MotionPlayer({ asset, onUse }: { asset: MotionAsset; onUse: (asset: Mot
               loading="lazy"
               onLoad={() => {
                 setReady(true);
-                send("loop", asset.playback !== "once");
+                send("loop", asset.kind === "illustration" && asset.playback !== "once");
                 if (hovered.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
                   hoverPlayback.current = true;
                   send(asset.playback === "once" ? "play" : "restart");
@@ -170,7 +171,7 @@ export default function MotionSection() {
   const [error, setError] = useState(false);
   const [retry, setRetry] = useState(0);
   const [tab, setTab] = useState("library");
-  const [selected, setSelected] = useState("splash-v3-c-mixed-perla");
+  const [selected, setSelected] = useState("splash-v3-c-crt-perla");
   const integrationRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const controller = new AbortController();
