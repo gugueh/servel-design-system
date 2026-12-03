@@ -9,9 +9,17 @@ import SpecialistCardMotion from "./SpecialistCardMotion";
 import { flutterExample, kotlinExample, motionUrl, type MotionAsset } from "@/lib/motion-integration";
 
 const splashVersions = [
+  { number: "04", edition: "line-v2", entry: "v3", exit: "c", label: "Trazo continuo y encuentro del punto · Acelerado V2 · Salto y línea" },
   { number: "04", edition: "mixed", entry: "v3", exit: "c", label: "Trazo continuo y encuentro del punto (acelerado)" },
   { number: "04", edition: "original", entry: "v3", exit: "c", label: "Trazo continuo y encuentro del punto · Original" },
   { number: "04", edition: "smooth", entry: "v3", exit: "c", label: "Trazo continuo y encuentro del punto · Más suave" },
+  { number: "01", edition: "original", entry: "v1", exit: "c", label: "Aparición por piezas y encuentro del punto" },
+  { number: "02", edition: "original", entry: "v1", exit: "a", label: "Aparición por piezas y salida suave" },
+  { number: "03", edition: "original", entry: "v1", exit: "b", label: "Aparición por piezas y recorrido de la S" },
+  { number: "05", edition: "original", entry: "v3", exit: "a", label: "Trazo continuo y salida suave" },
+  { number: "06", edition: "original", entry: "v3", exit: "b", label: "Trazo continuo y recorrido de la S" },
+  { number: "TV", edition: "crt", entry: "v3", exit: "c", label: "Trazo continuo y encuentro del punto · TV · Cierre conjunto" },
+  { number: "TV", edition: "crt-sequential", entry: "v3", exit: "c", label: "Trazo continuo y encuentro del punto · TV · En dos tiempos" },
 ] as const;
 const formatSeconds = (value: number) => `${value.toLocaleString("es", { maximumFractionDigits: 1 })} s`;
 
@@ -170,7 +178,7 @@ export default function MotionSection() {
   const [error, setError] = useState(false);
   const [retry, setRetry] = useState(0);
   const [tab, setTab] = useState("library");
-  const [selected, setSelected] = useState("splash-v3-c-mixed-perla");
+  const [selected, setSelected] = useState("splash-v3-c-line-v2-perla");
   const integrationRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const controller = new AbortController();
@@ -217,10 +225,11 @@ export default function MotionSection() {
           </article>
           {error ? <div role="alert" className="space-y-3 rounded-xl border border-border p-6"><p>No se pudo cargar la biblioteca.</p><Button variant="outline" onClick={() => setRetry(v => v + 1)}>Reintentar</Button></div> : assets.length === 0 ? <p role="status" className="text-sm text-muted-foreground">Cargando animaciones…</p> : <>
             <section className="space-y-8" aria-labelledby="splash-heading">
-              <div><h2 id="splash-heading" className="font-display text-lg">Splashes</h2><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Cada versión incluye la entrada y la salida en una sola animación.</p></div>
+              <div><h2 id="splash-heading" className="font-display text-lg">Splashes</h2><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Propuestas históricas y actuales, reunidas para comparar. Cada versión incluye la entrada y la salida en una sola animación.</p></div>
               {splashVersions.map((version) => (
                 <div key={`${version.entry}-${version.exit}-${version.edition}`} className="space-y-4">
                   <h3 className="text-sm font-medium"><span className="mr-2 text-muted-foreground">{version.number}</span>{version.label}</h3>
+                  {version.edition === "line-v2" && <p className="max-w-2xl text-xs leading-relaxed text-muted-foreground">El punto toma un pequeño impulso hacia arriba y se afina en una línea al cerrar. La S conserva su movimiento y el fondo da paso a la Home.</p>}
                   <div className="grid gap-4 min-[540px]:grid-cols-2 lg:grid-cols-3">{assets.filter(a => a.kind === "splash" && a.entry === version.entry && a.exit === version.exit && (a.edition ?? "original") === version.edition).map(a => <MotionPlayer key={a.id} asset={a} onUse={useAsset} />)}</div>
                 </div>
               ))}

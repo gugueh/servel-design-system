@@ -1,7 +1,7 @@
 # Servel · Motion
 
-21 splashes completos: entradas V1/V3, salidas A/B/C, fondos Perla/Seda ajustada/Original.
-15 ilustraciones, con mail y teléfono ampliados un 60 %. Selfie, Servicio en pausa y Error al cargar mantienen movimiento continuo. Una idea para continuar se reproduce una vez; las demás incluyen una pausa de ocho segundos.
+29 splashes: colección histórica completa hasta el 24 de noviembre, acelerada de 1,8 s, Acelerado V2 y dos iteraciones de TV. Se conservan Perla, Seda ajustada y Original donde existían.
+19 ilustraciones; mail y teléfono ampliados un 60 %. Selfie, Servicio en pausa y Error al cargar mantienen movimiento continuo. Una idea para continuar se reproduce una vez; las demás incluyen una pausa de ocho segundos.
 
 ## Kotlin / Flutter
 Copiá los HTML que necesites en app/src/main/assets/motion/ (Android) o assets/motion/ (Flutter).
@@ -52,3 +52,11 @@ Los cambios están en local; su incorporación en Figma sigue pendiente por el l
 - La salida comienza a los 0,87 s; la S se contrae en 0,32 s y el recorrido del punto dura 0,76 s. El fondo se desvanece en 0,40 s.
 - `completed` se emite a los 1,80 s. La demostración completa dura 2,00 s, incluidos 0,20 s con el destino visible. La pose estática del catálogo se toma a los 0,86 s, antes de la salida.
 - Versiones Original y Más suave conservadas para comparar. Esta combinación está implementada en la web y las descargas; no tiene todavía una variante propia en Figma.
+
+## Catálogo completo y Acelerado V2 · Salto y línea
+- Restauradas las seis propuestas históricas en sus tres fondos y la edición suave en los tres fondos: 21 combinaciones históricas.
+- Se mantienen la acelerada actual (dos fondos), TV con cierre conjunto (dos fondos) y TV en dos tiempos (dos fondos).
+- La nueva V2 aparece primero con Perla y Original. Conserva exactamente el armado y la contracción de la S de la acelerada de 1,8 s, así como el desvanecimiento del fondo hacia la Home.
+- El punto anticipa el encuentro con un salto de 6 unidades SVG hacia arriba. Al reunirse con la S, se afina y se extiende hasta una línea horizontal; se desvanece entre 1,64 y 1,79 s.
+- La V2 no contrae ni deforma la pantalla de fondo. Completa la transición a los 1,80 s y conserva 0,20 s de demostración con la Home visible.
+- Todos los splashes usan el reproductor actual, se reproducen una vez y respetan movimiento reducido. La Home de demostración está detrás del SVG y no forma parte de las descargas.
